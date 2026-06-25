@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoho Report Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 min-h-screen p-8">
+
+    <div class="w-full max-w-6xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+        
+        <h1 id="status-message" class="text-3xl font-bold mb-6 text-center text-slate-800">
+            ⏳ Waiting for LLM to load the report...
+        </h1>
+        
+        <p id="filename-display" class="text-center text-slate-500 mb-4 hidden"></p>
+
+        <div id="zoho-content-container" class="w-full overflow-x-auto"></div>
+        
+    </div>
+
+    <script type="module">
+        import { App } from "https://unpkg.com/@modelcontextprotocol/ext-apps@0.4.0/app-with-deps";
+
+        const app = new App({ name: "Zoho Visualizer", version: "1.0.0" });
+
+        // ── MCP tool result handler ────────────────────────────
+        app.ontoolresult = ({ content }) => {
+            const textResult = content?.find(c => c.type === 'text');
+            if (!textResult) return;
+
+            const statusEl = document.getElementById('status-message');
+            const fileEl = document.getElementById('filename-display');
+            const containerEl = document.getElementById('zoho-content-container');
+
+            try {
+                // Parse the JSON payload sent from Python
+                const data = JSON.parse(textResult.text);
+
+                if (data.error) {
+                    statusEl.textContent = data.error;
+                    statusEl.className = "text-2xl font-bold mb-6 text-center text-red-500";
+                } else if (data.html) {
+                    // Hide the loading state
+                    statusEl.style.display = 'none';
+                    
+                    // Show the filename
+                    fileEl.textContent = `Viewing: ${data.filename}`;
+                    fileEl.classList.remove('hidden');
+
+                    // Inject the processed Zoho HTML (with the base64 images!)
+                    containerEl.innerHTML = data.html;
+                }
+            } catch (err) {
+                console.error("Error parsing JSON:", err);
+                statusEl.textContent = "Error parsing data from tool!";
+                statusEl.className = "text-2xl font-bold mb-6 text-center text-red-500";
+            }
+        };
+
+        await app.connect();
+    </script>
+</body>
+</html>

@@ -1,0 +1,954 @@
+<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8' /><style>
+
+
+
+
+
+
+.dataCell, .filterCell, .groupCell, .sectionHeader, .groupSummary, .sectionHeaderLast, .groupSumPrevRowExists, .groupColStartCell, .groupCellEnd {
+  border-right: 1px solid #E1E1E1;
+  white-space: normal !important;
+  word-wrap: break-word;
+}
+
+.dataCell, .sectionHeader, .sectionHeaderLast, .groupCellEnd {
+  border-bottom: 1px solid #E1E1E1;
+}
+
+.sectionHeader, .sectionHeaderLast {
+  background-color: #F3F3F3;
+  border-right-width: 0px;
+  font-weight: bold;
+}
+
+.sectionHeaderLast {
+  border-right: 1px solid #E1E1E1;
+}
+
+.blankCell {
+  background-color: #FFEBC8;
+  border-color: #FFEBC8;
+}
+
+.groupCell {
+  background-color: #F3F3F3;
+  font-weight: bold;
+}
+
+.groupCellEnd {
+  font-weight: bold;
+  background-color: #F3F3F3;
+  border-top: #F3F3F3;
+}
+
+.groupColStartCell {
+  background-color: #F3F3F3;
+  border-bottom: 1px solid #DDDDDD;
+}
+
+.groupSummary {
+  font-weight: bold;
+  background-color: #F3F3F3;
+  border-bottom: 1px solid #DDDDDD;
+}
+
+.groupSumPrevRowExists {
+  font-weight: bold;
+  background-color: #F3F3F3;
+  border-bottom: 1px solid #DDDDDD;
+}
+
+.chRow, .tcRow {
+  height: 22px;
+}
+
+
+
+
+
+
+.PivotSheet {
+  font-family: Arial, Verdana, sans-serif;
+}
+
+.PivotSheet .hRow,
+.PivotSheet .colHeadL, .PivotSheet .colHeadR,
+.PivotSheet .dL, .PivotSheet .dR,
+.PivotSheet .sL, .PivotSheet .sR,
+.PivotSheet .tL, .PivotSheet .tR,
+.PivotSheet .zdbRowHead, .PivotSheet .zdbRhColHead {
+  white-space: normal;
+  overflow: hidden;
+}
+
+.PivotSheet .hRow, .PivotSheet .zdbRowHead, .PivotSheet .zdbRhColHead,
+.PivotSheet .colHeadL, .PivotSheet .colHeadR {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.PivotSheet .zdbRowHead, .PivotSheet .zdbRhColHead {
+  color: #C0C0C0;
+  border-left: 1px solid;
+  border-top: 0px;
+  border-bottom: 0px;
+}
+
+.PivotSheet .zdbRhColHead {
+  border-top: 1px solid;
+}
+
+.PivotSheet .hRow,
+.PivotSheet .colHeadL, .PivotSheet .sL,
+.PivotSheet .colHeadR, .PivotSheet .sR,
+.PivotSheet .tR, .PivotSheet .tL {
+  font-weight: bold;
+}
+
+.PivotSheet .sL, .PivotSheet .sR,
+.PivotSheet .bottomLine {
+  border-bottom: 1px dotted #CCCCCC;
+}
+
+.PivotSheet .hRow, .PivotSheet .zdbDataCell,
+.PivotSheet .colHeadL, .PivotSheet .colHeadR,
+.PivotSheet .dL, .PivotSheet .dR,
+.PivotSheet .sL, .PivotSheet .sR,
+.PivotSheet .padRight {
+  border-right: 1px solid #CCCCCC;
+}
+
+.PivotSheet .zdbRowHead, .PivotSheet .zdbRhColHead {
+  border-right: 1px dotted #CCCCCC;
+}
+
+.PivotSheet .colHeadL, .PivotSheet .colHeadR {
+  border-bottom: 1px solid #CCCCCC;
+}
+
+.PivotSheet .hRow, .PivotSheet .colHeadL, .PivotSheet .colHeadR {
+  border-top: 1px solid #CCCCCC;
+}
+
+.PivotSheet .hRow,
+.PivotSheet .colHeadL, .PivotSheet .sL {
+  background-color: #E2E2E2;
+}
+
+.PivotSheet .colHeadR, .PivotSheet .sR {
+  background-color: #E9E9E9;
+}
+
+.PivotSheet .dL, .PivotSheet .zdbRowHead, .PivotSheet .zdbRhColHead {
+  background-color: #F5F5F5;
+}
+
+
+.PivotSheet .groupCell, .PivotSheet .groupCellEnd {
+  background-color: #f5f5f5;
+  border-left: 0px;
+  border-right: 1px solid #CCC;
+  font-weight: bold;
+}
+
+.PivotSheet .groupCell {
+  border-bottom: 0px;
+  border-top: 0px;
+}
+
+.PivotSheet .groupCellEnd {
+  border-bottom: 1px solid #CCC;
+  border-top: 0px;
+  white-space: normal;
+}
+
+.PivotSheet .zdbDataCell {
+  border-top: 0px;
+  border-left: 0px;
+}
+
+.PivotSheet .zdbColHead {
+  background-color: #E2E2E2;
+  border-left: 0px;
+  border-color: #CCC;
+  font-weight: bold;
+}
+
+.verticalLineRemoved .hRow, .verticalLineRemoved .zdbDataCell, .verticalLineRemoved .colHeadL, .verticalLineRemoved .colHeadR, .verticalLineRemoved .dL, .verticalLineRemoved .dR, .verticalLineRemoved .sL, .verticalLineRemoved .sR, .verticalLineRemoved .padRight, .verticalLineRemoved .groupCell, .verticalLineRemoved .groupCellEnd, .verticalLineRemoved .dataCell, .verticalLineRemoved .apitableheader {
+  border-right: 0px !important;
+}
+.verticalLineRemoved:not(.t1) {
+  border-right-width: 1px;
+  border-right-style: solid;
+}
+
+
+
+
+
+.apitablebg {
+  background-color: #F6F6F6;
+}
+
+.apitableheader {
+  background-color: #e5e5e5;
+  text-align: center;
+  border: 1px solid #CCCCCC;
+  border-left: 0px;
+  overflow: hidden;
+}
+
+img {
+  border: 0px;
+}
+
+.apititle {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: bold;
+}
+
+.apiUfLblName {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: bold;
+}
+
+.apiUFValue {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: Gray;
+  font-weight: bold;
+}
+
+.apiNEWUfLblName {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: #808080;
+}
+
+.apiNEWUFValue {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: #000;
+}
+
+.apiRAFCombinedCriteria {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: #000;
+  font-weight: bold;
+}
+
+.apiRAFAND {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #000;
+}
+
+.apidesc {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 17px;
+  font-style: normal;
+}
+
+.ZDBDSElemTitle {
+  font-family: Arial, Verdana, sans-serif;
+  color: #000;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ZDBDSElemDesc {
+  font-family: Arial, Verdana, sans-serif;
+  color: #808081;
+  font-size: 12px;
+  font-weight: normal;
+  padding-top: 5px;
+}
+
+.ZDBDSElemDiv {
+  border: 1px solid #FCCFCF;
+}
+
+.ZDBDSViewDeleted {
+  background-color: white;
+  color: blue;
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.mainTable {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: normal;
+  font-style: normal;
+  color: #000000;
+  background-color: #FFFFFF;
+}
+
+.PivotSheet, .tabularSheet, .sheet, .apitablebg {
+  border-bottom: 1px solid #AAAAAA;
+  border-left: 1px solid #cccccc;
+}
+
+.scrollTopArrow {
+  border-right: 1px solid #333;
+  border-top: 1px solid #333;
+  content: "";
+  display: inline-block;
+  height: 13px;
+  margin-left: 11px;
+  margin-top: 15px;
+  transform: rotate(-45deg);
+  width: 13px;
+}
+
+.scrollTop {
+  background: #ffffff none repeat scroll 0 0;
+  border: 1px solid #333;
+  border-radius: 50%;
+  display: inline-block;
+  height: 35px;
+  margin-right: 0;
+  width: 35px;
+}
+
+#scrollTop {
+  cursor: var(--cursor-pointer);
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+
+
+
+
+.opr1OPERATION {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 40px;
+  color: #000000;
+  padding-bottom: 3px;
+  line-height: normal !important;
+}
+
+.opr1LABEL {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 15px;
+  color: #000000;
+  text-align: left;
+  padding-bottom: 10px;
+  font-weight: bold;
+  line-height: normal !important;
+  
+}
+
+.opr2LABEL, .opr3LABEL {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 13px;
+  color: #000000;
+  text-align: right;
+  padding-bottom: 5px;
+  clear: both;
+  line-height: normal !important;
+  
+}
+
+.kpiNEGATIVE {
+  display: table-cell;
+  vertical-align: middle;
+  font-family: Lato, "Proxima Nova", Arial;
+  font-size: 30px;
+  padding-bottom: 4px;
+  color: #EB3C3B;
+}
+
+.kpiPOSITIVE {
+  display: table-cell;
+  vertical-align: middle;
+  font-family: Lato, "Proxima Nova", Arial;
+  font-size: 30px;
+  padding-bottom: 4px;
+  color: #00AD5D;
+}
+
+.widgetnodata {
+  color: #eb3c3b;
+  font-family: Arial, Verdana, sans-serif;
+  font-size: medium;
+  font-weight: bold;
+  padding: 10px;
+}
+
+.kpiholder {
+  display: inline-table;
+  border-spacing: 0;
+}
+
+.widgetholder {
+  display: inline-block;
+  border-spacing: 0;
+  -webkit-transform-origin: 0 0 0;
+  transform-origin: 0 0 0;
+}
+
+.widgetholder.widgetChart {
+  display: block !important;
+}
+
+
+
+
+
+.ZDBDThemeType1 {
+  background: #fff;
+}
+
+.ZDBDThemeType2, .ZDBDThemeType3, .ZDBDThemeType4,
+.ZDBDThemeType5, .ZDBDThemeType6 {
+  background: #f2f2f2;
+}
+
+.ZDBDSElemPar {
+  box-sizing: border-box;
+  background-color: #fff;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ZDBDSElemPar[viewtype=TITLE] p, .ZDBDSElemPar[viewtype=PARA] p {
+  margin: 0px;
+  tab-size: 4;
+  white-space: break-spaces;
+}
+
+.HTML .ZDBDSElemPar[viewtype=WIDGET] {
+  margin-bottom: 10px;
+}
+
+.PDF .ZDBDSElemPar[viewtype=WIDGET] {
+  margin-bottom: 1%;
+  vertical-align: top;
+}
+
+.ZDBDThemeType1 .ZDBDSElemTitleDesc, .ZDBDThemeType2 .ZDBDSElemTitleDesc {
+  border-top: none !important;
+  border-right: none !important;
+  border-left: none !important;
+  border-bottom-width: 1px;
+  border-style: solid;
+  border-color: #D9D9D9;
+}
+
+.ZDBDThemeType2 .ZDBDSElemPar {
+  border: 1px solid #D9D9D9;
+}
+
+.ZDBDThemeType4 .ZDBDSElemPar {
+  border: 1px solid #959394;
+}
+
+.ZDBDThemeType3 .ZDBDSElemPar, .ZDBDThemeType5 .ZDBDSElemPar {
+  border-top-width: 2px;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-color: #959394;
+  border-style: solid;
+}
+
+.ZDBDThemeType4 .ZDBDSElemTitleDesc, .ZDBDThemeType6 .ZDBDSElemTitleDesc {
+  background-color: #959394;
+}
+
+.ZDBDSElemTitleDesc {
+  display: table;
+  width: 100%;
+  border-spacing: 10px;
+}
+
+.ZDBDSElemTitleDesc > div {
+  display: table-cell;
+  vertical-align: middle;
+  height: 30px;
+}
+
+.ZDBDSElem {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.borderNdShadowDisabled {
+  border: none !important;
+  box-shadow: none !important;
+  height: 100%;
+}
+
+.ZDBDSElemPar[viewtype=spacer] {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+.ZDBDThemeType5.MCType1 [thememulticolortype="0"] {
+  border-color: #00caae;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #00caae;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #00caae;
+}
+
+.ZDBDThemeType5.MCType1 [thememulticolortype="1"] {
+  border-color: #288ae1;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #288ae1;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #288ae1;
+}
+
+.ZDBDThemeType5.MCType1 [thememulticolortype="2"] {
+  border-color: #e84d6d;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #e84d6d;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #e84d6d;
+}
+
+.ZDBDThemeType5.MCType1 [thememulticolortype="3"] {
+  border-color: #f9882c;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #f9882c;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #f9882c;
+}
+
+.ZDBDThemeType5.MCType1 [thememulticolortype="4"] {
+  border-color: #febb1f;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #febb1f;
+}
+
+.ZDBDThemeType6.MCType1 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #febb1f;
+}
+
+.ZDBDThemeType5.MCType2 [thememulticolortype="0"] {
+  border-color: #ec6369;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #ec6369;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #ec6369;
+}
+
+.ZDBDThemeType5.MCType2 [thememulticolortype="1"] {
+  border-color: #f2c94a;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #f2c94a;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #f2c94a;
+}
+
+.ZDBDThemeType5.MCType2 [thememulticolortype="2"] {
+  border-color: #66dc9c;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #66dc9c;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #66dc9c;
+}
+
+.ZDBDThemeType5.MCType2 [thememulticolortype="3"] {
+  border-color: #50acee;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #50acee;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #50acee;
+}
+
+.ZDBDThemeType5.MCType2 [thememulticolortype="4"] {
+  border-color: #6a6fe8;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #6a6fe8;
+}
+
+.ZDBDThemeType6.MCType2 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #6a6fe8;
+}
+
+.ZDBDThemeType5.MCType3 [thememulticolortype="0"] {
+  border-color: #38d1c0;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #38d1c0;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #38d1c0;
+}
+
+.ZDBDThemeType5.MCType3 [thememulticolortype="1"] {
+  border-color: #5866c2;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #5866c2;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #5866c2;
+}
+
+.ZDBDThemeType5.MCType3 [thememulticolortype="2"] {
+  border-color: #fdaa29;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #fdaa29;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #fdaa29;
+}
+
+.ZDBDThemeType5.MCType3 [thememulticolortype="3"] {
+  border-color: #9860d0;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #9860d0;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #9860d0;
+}
+
+.ZDBDThemeType5.MCType3 [thememulticolortype="4"] {
+  border-color: #ef4f85;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #ef4f85;
+}
+
+.ZDBDThemeType6.MCType3 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #ef4f85;
+}
+
+.ZDBDThemeType5.MCType4 [thememulticolortype="0"] {
+  border-color: #e84d6d;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #e84d6d;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #e84d6d;
+}
+
+.ZDBDThemeType5.MCType4 [thememulticolortype="1"] {
+  border-color: #00caae;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #00caae;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #00caae;
+}
+
+.ZDBDThemeType5.MCType4 [thememulticolortype="2"] {
+  border-color: #4a86f2;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #4a86f2;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #4a86f2;
+}
+
+.ZDBDThemeType5.MCType4 [thememulticolortype="3"] {
+  border-color: #fbba3c;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #fbba3c;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #fbba3c;
+}
+
+.ZDBDThemeType5.MCType4 [thememulticolortype="4"] {
+  border-color: #f9539c;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #f9539c;
+}
+
+.ZDBDThemeType6.MCType4 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #f9539c;
+}
+
+.ZDBDThemeType5.MCType5 [thememulticolortype="0"] {
+  border-color: #EC656B;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #EC656B;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #EC656B;
+}
+
+.ZDBDThemeType5.MCType5 [thememulticolortype="1"] {
+  border-color: #FF9361;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #FF9361;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #FF9361;
+}
+
+.ZDBDThemeType5.MCType5 [thememulticolortype="2"] {
+  border-color: #D1E76E;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #D1E76E;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #D1E76E;
+}
+
+.ZDBDThemeType5.MCType5 [thememulticolortype="3"] {
+  border-color: #6CD09B;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #6CD09B;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #6CD09B;
+}
+
+.ZDBDThemeType5.MCType5 [thememulticolortype="4"] {
+  border-color: #5CA9E0;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #5CA9E0;
+}
+
+.ZDBDThemeType6.MCType5 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #5CA9E0;
+}
+
+.ZDBDThemeType5.MCType6 [thememulticolortype="0"] {
+  border-color: #FE6769;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="0"] .ZDBDSElemTitleDesc {
+  background: #FE6769;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="0"][viewtype=WIDGET] {
+  border: 1px solid #FE6769;
+}
+
+.ZDBDThemeType5.MCType6 [thememulticolortype="1"] {
+  border-color: #BAE490;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="1"] .ZDBDSElemTitleDesc {
+  background: #BAE490;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="1"][viewtype=WIDGET] {
+  border: 1px solid #BAE490;
+}
+
+.ZDBDThemeType5.MCType6 [thememulticolortype="2"] {
+  border-color: #56A8FB;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="2"] .ZDBDSElemTitleDesc {
+  background: #56A8FB;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="2"][viewtype=WIDGET] {
+  border: 1px solid #56A8FB;
+}
+
+.ZDBDThemeType5.MCType6 [thememulticolortype="3"] {
+  border-color: #FDCC58;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="3"] .ZDBDSElemTitleDesc {
+  background: #FDCC58;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="3"][viewtype=WIDGET] {
+  border: 1px solid #FDCC58;
+}
+
+.ZDBDThemeType5.MCType6 [thememulticolortype="4"] {
+  border-color: #F5669D;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="4"] .ZDBDSElemTitleDesc {
+  background: #F5669D;
+}
+
+.ZDBDThemeType6.MCType6 [thememulticolortype="4"][viewtype=WIDGET] {
+  border: 1px solid #F5669D;
+}
+
+
+.ZDBDSElem[objectfit=none] {
+  display: flex;
+  justify-content: center;
+}
+body{margin:0px;}
+
+
+
+
+
+
+.t1 .mainTable, .t2 .mainTable, .t3 .mainTable {
+  background-color: transparent;
+}
+
+.t1 .hRow, .t1 .zdbDataCell, .t1 .colHeadR,
+.t1 .dR, .t1 .sR, .t1 .padRight, .t1 .groupCell,
+.t1 .groupCellEnd, .t1 .groupColStartCell, .t1 .groupSumPrevRowExists,
+.t1 .groupSummary, .t1 .sectionHeader, .t1 .sectionHeaderLast {
+  border-right: 0px;
+  border-left: 0px;
+  background-color: transparent;
+}
+
+.t1 {
+  border-width: 0px;
+}
+
+.t1 .datacell, .t1 .apitableheader {
+  border-width: 0px;
+}
+
+.t1 .datacell {
+  border-bottom-width: 1px;
+}
+
+.t1 .notBottomLine {
+  border-right: 0px;
+}
+
+.t1 .groupRightEnd {
+  border-right: 1px solid;
+}
+
+.t1 .colHeadL, .t1 .colHeadR, .t1 .hRow, .t1 .apitableheader, .t1 .dataBottomLine {
+  border-top-width: 0px;
+  border-top-color: #fff;
+  border-bottom-width: 1px;
+}
+
+.t1 .hRow {
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.t1 .groupCell, .t1 .groupColStartCell, .t1 .groupCellEnd {
+  border-right: 1px solid;
+}
+
+.t1 .groupCell, .t1 .groupCellEnd, .t1 .apitableheader, .t1 .colHeadL,
+.t1 .colHeadR, .t1 .dL, .t1 .sL, .t1 .sR, .t1 .groupSummary, .t1 .groupSumPrevRowExists, .t1 .groupColStartCell, .t1 .hRow,
+.t2 .groupCell, .t2 .groupCellEnd, .t2 .apitableheader, .t2 .colHeadL, .t2 .colHeadR, .t2 .dL, .t2 .sL, .t2 .sR,
+.t2 .groupSummary, .t2 .groupSumPrevRowExists, .t2 .groupColStartCell, .t2 .hRow, .t2 .sectionHeader, .t2 .sectionHeaderLast,
+.t3 .dL, .t3 .groupCell, .t3 .groupCellEnd {
+  background-color: transparent;
+}
+
+.t3 {
+  border-right: 1px solid;
+}
+
+.t3 .dR, .t3 .colHeadR, .t3 .sR,
+.t3 .padRight, .t3 .dataCell, .t3 .groupSummary, .t3 .sectionHeaderLast,
+.t3 .groupSumPrevRowExists {
+  border-right: 0px;
+}
+
+.t3 .groupRightEnd, .t3 .dataCellEnd {
+  border-right-width: 1px;
+}
+
+.t3 .notBottomLine {
+  border-bottom-width: 0px;
+}
+
+.t3 .dataBottomLine {
+  border-bottom-width: 1px;
+}</style></head><body><div onclick="goToTop();" id="scrollTop" style="display:none;" ><span class='scrollTop'><span class='scrollTopArrow'></span></span></div><div><div style='padding: 10px 45px;'><div><div class="apititle">Table of Contents</div><ul style='padding-left:31px;'><li style='font-size: 16px;margin-right: 25px;color:#333333;height:25px;'><a style='text-decoration: none;' href='#498732000000006002'>Sales by Region (INR)</a></li></ul></div><div><div id='498732000000006002' style='margin-top:20px;'><center><div class="apititle" style="margin-bottom:3px;">Sales by Region (INR)</div></center><center><div class="apidesc" style="width:70%;margin-bottom:3px;"></div></center><img src='Image_0_12906304904708444732.png' /></div></div></div></body></html><script> window.addEventListener("scroll", function(event) {var scrollPos=document.body.scrollTop;var scrollIcon=document.getElementById("scrollTop");if(scrollPos>0){scrollIcon.style.display = "";}else{scrollIcon.style.display = "none";}});function goToTop(){document.body.scrollTop=0;
+document.getElementById("scrollTop").style.display = "none";}</script>
